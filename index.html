@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tuning Graph">
+<meta name="apple-mobile-web-app-title" content="Piano Tuning Graph Maker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Tuning Graph</title>
+<title>Piano Tuning Graph Maker</title>
 <script>/* jsQR 1.4.0, Apache-2.0, bundled for offline use */
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -10137,6 +10137,7 @@ h2{font:600 22px/1.2 "Barlow Condensed",sans-serif;margin:0 0 10px}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
 .btn input{display:none}
+.offbadge{display:inline-block;margin:0 0 6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft);color:var(--mute)}.offbadge.ok{color:var(--green)}
 .status{min-height:24px;margin:2px 0 10px;font-weight:500}
 .status.err{color:var(--red)}.status.ok{color:var(--green)}
 .sheetbox{background:#fff;border-radius:12px;box-shadow:0 1px 2px #0002,0 8px 30px #0001;padding:clamp(4px,1vw,12px);overflow:hidden}
@@ -10180,7 +10181,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Tuning Graph<small>Scan a PT-A1 QR code, and the sheet fills itself in.</small></h1>
+    <h1>Piano Tuning Graph Maker<small>Scan a PT-A1 QR code, and the sheet fills itself in.</small></h1>
     <div class="tools">
       <label class="btn primary">Scan QR code<input id="qrIn" type="file" accept="image/*"></label>
       <label class="btn">Open CSV<input id="csvIn" type="file" accept=".csv,text/csv,text/plain"></label>
@@ -10190,6 +10191,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
       <button class="btn" id="installBtn" type="button" hidden>Install as desktop app</button>
     </div>
   </header>
+  <p class="offbadge" id="offBadge" hidden></p>
   <p class="status" id="status" role="status">Showing a sample: the hand-logged U1 sheet. Scan a QR code to load a new measurement.</p>
 
   <div class="sheetbox"><div class="fig"><svg id="sheet" viewBox="0 0 1188 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tuning graph sheet"></svg></div></div>
@@ -10502,6 +10504,17 @@ if(!window.claude){$('pngBtn').hidden=false;$('pdfBtn').hidden=false}
 (async()=>{try{if(window.claude&&window.claude.use){downloads=await window.claude.use('downloads');if(downloads){$('pngBtn').hidden=false;$('pdfBtn').hidden=false}}}catch(e){}})();
 }
 </script>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>{
+const badge=document.getElementById('offBadge');
+const show=(t,ok)=>{if(!badge)return;badge.textContent=t;badge.hidden=false;badge.className='offbadge'+(ok?' ok':'')};
+if(location.protocol==='file:'){/* desktop file: already offline */}
+else if(!('serviceWorker' in navigator)){show('Offline mode not supported in this browser',false)}
+else{
+  show('Preparing offline mode…',false);
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+    const keys=await caches.keys();let ok=false;for(const k of keys){const c=await caches.open(k);if(await c.match('./index.html')||await c.match('./')){ok=true;break}}
+    show(ok?'✓ Ready to use offline':'Offline mode not ready yet. Reopen once online.',ok);
+  }).catch(()=>show('Offline mode could not start. Check that sw.js was uploaded.',false))});
+}}</script>
 </body>
 </html>
