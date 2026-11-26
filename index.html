@@ -10122,8 +10122,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    PICTURE: the full sheet (graph paper, reference curve, red readings, keyboard strip) at the top.
    COLOUR and TYPE: paper white, sheet green #1f8a5b, pen red #d4202c, ink #15201b; Barlow + Barlow Condensed.
    LAYOUT: toolbar, sheet full width, then details form and the 88-key readings grid side by side, stacking below 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#eef2ef,#0f1513);--panel:light-dark(#fff,#18201d);--ink:light-dark(#15201b,#e6ece9);--mute:light-dark(#5b6b63,#95a69e);--line:light-dark(#d5ded9,#2a3631);--green:#1f8a5b;--red:#d4202c;--soft:light-dark(#e3f1ea,#1b2c24)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#eef2ef;--panel:#fff;--ink:#15201b;--mute:#5b6b63;--line:#d5ded9;--green:#1f8a5b;--red:#d4202c;--soft:#e3f1ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1513;--panel:#18201d;--ink:#e6ece9;--mute:#95a69e;--line:#2a3631;--green:#1f8a5b;--red:#d4202c;--soft:#1b2c24}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1513;--panel:#18201d;--ink:#e6ece9;--mute:#95a69e;--line:#2a3631;--green:#1f8a5b;--red:#d4202c;--soft:#1b2c24}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -10251,6 +10252,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 <div class="modal" id="modal"><div><strong>Press and hold the image to save it</strong><img id="modalImg" alt="Tuning graph"><button class="btn" id="closeModal" type="button">Close</button></div></div>
 
+<script>window.addEventListener('error',function(e){var s=document.getElementById('status');if(s){s.className='status err';s.textContent='Error: '+(e.message||'unknown')+' (line '+(e.lineno||'?')+'). Please screenshot this and send it to AJ.'}});</script>
 <script>
 {
 const NAMES=['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];
