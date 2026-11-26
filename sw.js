@@ -1,5 +1,5 @@
 // Tuning Graph offline cache. Bump VERSION whenever you upload new files.
-const VERSION = 'tuning-graph-v4';
+const VERSION = 'tuning-graph-v5';
 const CORE = ['./', './index.html'];
 const EXTRA = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];

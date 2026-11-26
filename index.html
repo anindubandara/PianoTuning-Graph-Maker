@@ -10254,7 +10254,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 
 <script>window.addEventListener('error',function(e){var s=document.getElementById('status');if(s){s.className='status err';s.textContent='Error: '+(e.message||'unknown')+' (line '+(e.lineno||'?')+'). Please screenshot this and send it to AJ.'}});</script>
 <script>
-{
+(function(){
 const NAMES=['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];
 const REF=[-12,-11,-10,-9,-8,-8,-7,-6,-6,-6,-5,-5,-4,-4,-4,-3,-3,-3,-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,2,2,2,3,3,3,4,4,4,5,5,6,7,8,9,10,11,12,13,15,16,18,20,22,24,27,29,32,35];
 const SAMPLE=[-12,-11,-10,-11,-8,-10,-9,-9,-15,-13,-11,-4,-3,-12,-8,-3,-3,0,-1,-2,-2,-2,3,-2,-2,-2,-2,-1,0,0,0,-1,0,-2,3,0,0,0,0,0,-2,-1,-1,0,-3,0,2,1,1,1,1,1,1,4,4,3,5,5,5,5,5,5,5,5,4,4,5,5,13,1,12,6,6,5,5,15,16,16,16,13,25,19,18,23,23,23,28,30];
@@ -10504,7 +10504,8 @@ $('pdfBtn').addEventListener('click',async()=>{
 (async()=>{try{if(window.claude&&window.claude.use){const dk=await window.claude.use('desktop');if(dk&&dk.install&&await dk.install.state()==='available'){const b=$('installBtn');b.hidden=false;b.addEventListener('click',async()=>{try{await dk.install.request()}catch(e){setStatus('Install was cancelled or is not available here.','err')}})}}}catch(e){}})();
 if(!window.claude){$('pngBtn').hidden=false;$('pdfBtn').hidden=false}
 (async()=>{try{if(window.claude&&window.claude.use){downloads=await window.claude.use('downloads');if(downloads){$('pngBtn').hidden=false;$('pdfBtn').hidden=false}}}catch(e){}})();
-}
+
+})();
 </script>
 <script>{
 const badge=document.getElementById('offBadge');
